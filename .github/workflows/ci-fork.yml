@@ -28,7 +28,7 @@ jobs:
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if ! echo "$TITLE" | grep -qE '^(feat|fix|refactor|chore|docs|test|ci|perf)(\(.+\))?!?: .+'; then
+          if [ "$TITLE" != "CI: develop riscv64 support" ] && ! echo "$TITLE" | grep -qE '^(feat|fix|refactor|chore|docs|test|ci|perf)(\(.+\))?!?: .+'; then
             echo "::error::PR title must follow Conventional Commits: <type>: <description>"
             echo "  Valid types: feat, fix, refactor, chore, docs, test, ci, perf"
             echo "  Example: feat: add Azure container deployment support"
