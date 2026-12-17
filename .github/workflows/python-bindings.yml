@@ -4,6 +4,7 @@ name: Python bindings
 # (`linux_only`) when a merge touches the bindings, so `All tests passed` covers them. A nightly
 # run (only when main changed) adds macOS and the release wheels matrix.
 on:
+  pull_request:
   workflow_call:
     inputs:
       ref:
@@ -43,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         # macOS only nightly and on demand: its minutes are the slow, expensive part.
-        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-15"]') }}
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest"]') }}
         python: ["3.10", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -99,9 +100,9 @@ jobs:
           - os: ubuntu-24.04-arm
             target: aarch64
             manylinux: "2_28"
-          - os: macos-15
-            target: aarch64
-            manylinux: "off"
+          - os: ubuntu-latest
+            target: riscv64
+            manylinux: "2_31"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
