@@ -4,6 +4,7 @@ name: Python bindings
 # (`linux_only`) when a merge touches the bindings, so `All tests passed` covers them. A nightly
 # run (only when main changed) adds macOS and the release wheels matrix.
 on:
+  pull_request:
   workflow_call:
     inputs:
       ref:
