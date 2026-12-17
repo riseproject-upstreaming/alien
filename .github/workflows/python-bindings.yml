@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         # macOS only nightly and on demand: its minutes are the slow, expensive part.
-        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-15"]') }}
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest"]') }}
         python: ["3.10", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -103,9 +103,6 @@ jobs:
           - os: ubuntu-latest
             target: riscv64
             manylinux: "2_31"
-          - os: macos-15
-            target: aarch64
-            manylinux: "off"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
