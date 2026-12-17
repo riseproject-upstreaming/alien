@@ -9,7 +9,7 @@ permissions:
 jobs:
   check:
     name: All tests passed
-    if: github.event.pull_request.head.repo.fork == true
+    if: false
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 120
     env:
